@@ -444,7 +444,7 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
   <div class="s-item"><b>부서별 업무분장</b> — 27개 부서·230명의 담당 업무와 정/부 구분</div>
   <div class="s-item"><b>구내전화 조견표</b> — 내선 3자리, 외부 직통 02-2003-9XXX</div>
   <div class="s-item"><b>검색</b> — 담당자 이름(성만 넣어도 검색, 예: 김동)과 내선번호, 본부·부서·팀 이름, 업무분장 문구, 실무 용어·약어(토큰증권·STO, ISA, K-OTC, ELS, PF-ABCP 등)를 함께 대조해 주관 부서·팀과 담당자, 함께 볼 부서를 찾습니다. 조직도·전화부 탭의 검색창에서도 같은 검색을 할 수 있습니다.</div>
-  <div class="s-item"><b>전화번호</b> — 표시된 번호를 누르면 바로 전화 연결(<span class="mono">tel:</span>)됩니다. 증권1부 이동흔 담당은 구내전화 조견표 이후 전입자로 개인 내선이 비어 있어 부서 대표번호(내선 100)로 안내합니다.</div>
+  <div class="s-item"><b>전화번호</b> — 표시된 번호를 누르면 바로 전화가 걸립니다. 증권1부 이동흔 담당은 구내전화 조견표 이후 전입자로 개인 내선이 비어 있어 부서 대표번호(내선 100)로 안내합니다.</div>
   <button class="s-close" id="sheetClose">닫기</button>
 </div>
 
@@ -1051,8 +1051,8 @@ function buildRelated(primary, candInfo, pq, tinfos){
     c.topics.forEach(function(h){ labelTerms.push(h.tp.label); });
     c.terms.forEach(function(t){ if (labelTerms.indexOf(t) === -1) labelTerms.push(t); });
     var reason = '';
-    if (labelTerms.length) reason = '‘' + labelTerms.slice(0,3).join('·') + '’ 표현도 이 부서·팀 소관으로 매칭';
-    else if (c.tokenHits.length) reason = '업무분장 문구 일치: ' + c.tokenHits.slice(0,3).map(function(t){return '‘'+t+'’';}).join(', ');
+    if (labelTerms.length) reason = '‘' + labelTerms.slice(0,3).join('·') + '’ 업무도 이 부서·팀에서 봅니다';
+    else if (c.tokenHits.length) reason = '업무분장에 ' + c.tokenHits.slice(0,3).map(function(t){return '‘'+t+'’';}).join(', ') + ' 포함';
     if (!reason) return;
     var scope = scopeMembers(c.dept, c.team);
     if (!scope.length) scope = unitMembers(c.dept, c.team);
