@@ -67,7 +67,9 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
 .top-actions{display:flex;align-items:center;gap:8px;flex:none}
 .navlink{display:inline-flex;align-items:center;height:32px;padding:0 11px;border-radius:999px;color:#F6ECD4;background:rgba(228,197,119,.15);border:1px solid rgba(228,197,119,.45);font-size:12px;font-weight:700;letter-spacing:-.01em;line-height:1;white-space:nowrap}
 .navlink:active{transform:translateY(1px)}
-@media (max-width:430px){.navlink{padding:0 9px;font-size:11px}.navlink .nw{display:none}}
+@media (max-width:480px){.navlink{padding:0 9px;font-size:11px}.navlink .nw{display:none}}
+@media (max-width:430px){.brand p{display:none}.brand h1{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media (max-width:380px){.brand h1{font-size:15px}.navlink{font-size:10.5px;padding:0 8px}.infobtn{width:32px;height:32px;font-size:14px}}
 
 /* ---------- tabs ---------- */
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--surface3);border:1px solid var(--line);border-radius:15px;padding:4px;margin:13px 0 12px}
@@ -328,6 +330,7 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
 @media (max-width: 360px){
   .brand h1{font-size:16px}
   .callbtn{font-size:11.5px;padding:6px 7px}
+  .top-actions{gap:6px}
 }
 </style>
 </head>
