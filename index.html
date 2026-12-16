@@ -64,6 +64,10 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
 .brand p{margin:2px 0 0;font-size:11px;color:#B9C6DB;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand p b{color:#E4C577;font-weight:600}
 .infobtn{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;color:#DCE5F2;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);font-size:15px;font-weight:700}
+.top-actions{display:flex;align-items:center;gap:8px;flex:none}
+.navlink{display:inline-flex;align-items:center;height:32px;padding:0 11px;border-radius:999px;color:#F6ECD4;background:rgba(228,197,119,.15);border:1px solid rgba(228,197,119,.45);font-size:12px;font-weight:700;letter-spacing:-.01em;line-height:1;white-space:nowrap}
+.navlink:active{transform:translateY(1px)}
+@media (max-width:430px){.navlink{padding:0 9px;font-size:11px}.navlink .nw{display:none}}
 
 /* ---------- tabs ---------- */
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--surface3);border:1px solid var(--line);border-radius:15px;padding:4px;margin:13px 0 12px}
@@ -344,7 +348,10 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
         <p>조직규정 · 업무분장 · 구내전화 <b>2026.09.01</b></p>
       </div>
     </div>
-    <button class="infobtn" id="infoBtn" aria-label="기준 자료 안내">i</button>
+    <div class="top-actions">
+      <a class="navlink" href="./press/" title="언론 행사 일정"><span class="nw">언론 </span>행사 일정 →</a>
+      <button class="infobtn" id="infoBtn" aria-label="기준 자료 안내">i</button>
+    </div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="화면 전환">
